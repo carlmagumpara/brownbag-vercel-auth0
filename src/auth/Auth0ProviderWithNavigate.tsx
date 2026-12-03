@@ -5,6 +5,11 @@ import { useNavigate } from 'react-router'
 const domain = import.meta.env.VITE_AUTH0_DOMAIN
 const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID
 
+// The Vercel Auth0 integration registers `<origin>/auth/callback` as the
+// allowed callback URL for every deployment, so the redirect must include that
+// path. Using the runtime origin keeps preview deployments working too.
+const redirectUri = `${window.location.origin}/auth/callback`
+
 type Props = {
   children: ReactNode
 }
@@ -41,7 +46,7 @@ function Auth0ProviderWithNavigate({ children }: Props) {
       cacheLocation="localstorage"
       useRefreshTokens
       authorizationParams={{
-        redirect_uri: window.location.origin,
+        redirect_uri: redirectUri,
         scope: 'openid profile email',
       }}
       onRedirectCallback={(appState) => {

@@ -2,6 +2,7 @@ import { Link, NavLink, Route, Routes } from 'react-router'
 import AuthControls from './components/AuthControls.tsx'
 import ProtectedRoute from './auth/ProtectedRoute.tsx'
 import About from './pages/About.tsx'
+import AuthCallback from './pages/AuthCallback.tsx'
 import Home from './pages/Home.tsx'
 import NotFound from './pages/NotFound.tsx'
 import Profile from './pages/Profile.tsx'
@@ -37,6 +38,9 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        {/* Auth0 redirects back here with the authorization code. The provider
+            exchanges it, then onRedirectCallback sends the user onward. */}
+        <Route path="/auth/callback" element={<AuthCallback />} />
         <Route
           path="/profile"
           element={

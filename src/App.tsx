@@ -1,7 +1,10 @@
 import { Link, NavLink, Route, Routes } from 'react-router'
+import AuthControls from './components/AuthControls.tsx'
+import ProtectedRoute from './auth/ProtectedRoute.tsx'
 import About from './pages/About.tsx'
 import Home from './pages/Home.tsx'
 import NotFound from './pages/NotFound.tsx'
+import Profile from './pages/Profile.tsx'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
@@ -13,21 +16,35 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 function App() {
   return (
     <>
-      <header className="flex items-center justify-center gap-2 border-b border-black/10 px-6 py-3 dark:border-white/15">
-        <Link to="/" className="mr-2 text-sm font-semibold tracking-tight">
-          brownbag-vercel-auth0
-        </Link>
-        <NavLink to="/" end className={navLinkClass}>
-          Home
-        </NavLink>
-        <NavLink to="/about" className={navLinkClass}>
-          About
-        </NavLink>
+      <header className="flex items-center justify-between gap-4 border-b border-black/10 px-6 py-3 dark:border-white/15">
+        <div className="flex items-center gap-2">
+          <Link to="/" className="mr-2 text-sm font-semibold tracking-tight">
+            brownbag-vercel-auth0
+          </Link>
+          <NavLink to="/" end className={navLinkClass}>
+            Home
+          </NavLink>
+          <NavLink to="/about" className={navLinkClass}>
+            About
+          </NavLink>
+          <NavLink to="/profile" className={navLinkClass}>
+            Profile
+          </NavLink>
+        </div>
+        <AuthControls />
       </header>
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
